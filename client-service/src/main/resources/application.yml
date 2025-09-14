@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: client-service
+resilience4j.circuitbreaker:
+  instances:
+    countriesCircuitBreaker:
+      slidingWindowSize: 5
+      minimumNumberOfCalls: 1
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10s
+      record-exceptions:
+        - feign.RetryableException
+        - feign.FeignException.FeignClientException
+  feign:
+    circuitbreaker:
+      enabled: true
+server:
+  port: 8081

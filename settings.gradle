@@ -1,0 +1,4 @@
+rootProject.name = 'Resilience4j'
+
+include 'country-service'
+include 'client-service'
